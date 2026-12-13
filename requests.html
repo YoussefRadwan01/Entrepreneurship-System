@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طلبات تأسيس الشركات</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f1f5f9;color:#1e293b}
+header{background:#12345a;color:white;padding:22px}
+main{max-width:950px;margin:auto;padding:25px}
+.card{background:white;padding:22px;border-radius:12px;margin-bottom:20px}
+input,select,textarea{width:100%;padding:12px;margin:8px 0 15px;border:1px solid #cbd5e1;border-radius:8px}
+button{background:#1e40af;color:white;border:0;padding:12px 20px;border-radius:8px}
+.request{border:1px solid #ddd;padding:15px;border-radius:9px;margin-top:12px}
+a{color:white;text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+<h2>طلبات تأسيس الشركات</h2>
+<a href="dashboard.html">العودة للوحة التحكم</a>
+</header>
+<main>
+<div class="card">
+<h2>تقديم طلب تأسيس جديد</h2>
+<form id="requestForm">
+<label>اسم الشركة المقترح</label>
+<input id="company" required>
+<label>نوع الشركة</label>
+<select id="type" required>
+<option value="">اختر نوع الشركة</option>
+<option>شركة ذات مسؤولية محدودة</option>
+<option>شركة مساهمة</option>
+<option>شركة شخص واحد</option>
+<option>شركة تضامن</option>
+</select>
+<label>مجال النشاط</label>
+<input id="activity" required>
+<label>الجهة المختصة</label>
+<select id="entity" required>
+<option value="">اختر الجهة</option>
+<option>الهيئة العامة للاستثمار والمناطق الحرة</option>
+<option>جهة حكومية أخرى</option>
+</select>
+<label>ملاحظات</label>
+<textarea id="notes" rows="3"></textarea>
+<button type="submit">إرسال الطلب التجريبي</button>
+</form>
+</div>
+<div class="card">
+<h2>الطلبات المقدمة</h2>
+<div id="requestList">لا توجد طلبات حتى الآن.</div>
+</div>
+</main>
+<script>
+let requests=JSON.parse(localStorage.getItem('requests')||'[]');
+const form=document.getElementById('requestForm');
+const list=document.getElementById('requestList');
+function render(){
+list.innerHTML='';
+if(!requests.length){list.textContent='لا توجد طلبات حتى الآن.';return;}
+requests.forEach((r,i)=>{
+const div=document.createElement('div');
+div.className='request';
+const title=document.createElement('h3');
+title.textContent=r.company;
+const details=document.createElement('p');
+details.textContent='النوع: '+r.type+' | النشاط: '+r.activity;
+const status=document.createElement('p');
+status.textContent='الحالة: '+r.status;
+div.append(title,details,status);
+list.append(div);
+});
+}
+form.addEventListener('submit',e=>{
+e.preventDefault();
+requests.push({
+company:document.getElementById('company').value.trim(),
+type:document.getElementById('type').value,
+activity:document.getElementById('activity').value.trim(),
+entity:document.getElementById('entity').value,
+notes:document.getElementById('notes').value.trim(),
+status:'قيد المراجعة (تجريبي)',
+date:new Date().toLocaleDateString('ar-EG')
+});
+localStorage.setItem('requests',JSON.stringify(requests));
+form.reset();
+render();
+alert('تم حفظ الطلب تجريبياً على هذا المتصفح.');
+});
+render();
+</script>
+</body>
+</html>
