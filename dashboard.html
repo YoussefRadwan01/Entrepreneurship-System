@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة التحكم - ريادة الأعمال</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f1f5f9;color:#1e293b}
+header{background:#12345a;color:white;padding:22px}
+header h2{margin:0}
+nav{background:#1e40af;padding:15px;display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none}
+main{padding:25px;max-width:1100px;margin:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.card{background:white;padding:25px;border-radius:12px;box-shadow:0 2px 10px #0001}
+.card h3{color:#1e40af}
+.number{font-size:30px;font-weight:bold;color:#12345a}
+.section{background:white;margin-top:25px;padding:22px;border-radius:12px}
+button{background:#1e40af;color:white;border:0;padding:12px 20px;border-radius:8px}
+</style>
+</head>
+<body>
+<header>
+<h2>منصة ريادة الأعمال</h2>
+<p>لوحة التحكم الرئيسية</p>
+</header>
+<nav>
+<a href="index.html">الرئيسية</a>
+<a href="dashboard.html">لوحة التحكم</a>
+<a href="login.html">تسجيل الخروج</a>
+</nav>
+<main>
+<h2>مرحباً بك في لوحة التحكم</h2>
+<p>تابع نشاطك ومشروعاتك من مكان واحد.</p>
+
+<div class="cards">
+<div class="card">
+<h3>المشروعات</h3>
+<div class="number">0</div>
+<p>إجمالي المشروعات</p>
+</div>
+<div class="card">
+<h3>دراسات الجدوى</h3>
+<div class="number">0</div>
+<p>الدراسات المسجلة</p>
+</div>
+<div class="card">
+<h3>طلبات التأسيس</h3>
+<div class="number">0</div>
+<p>الطلبات المقدمة</p>
+</div>
+<div class="card">
+<h3>المستندات</h3>
+<div class="number">0</div>
+<p>الملفات المحفوظة</p>
+</div>
+</div>
+
+<div class="section">
+<h2>خدمات النظام</h2>
+<p>إدارة المشروعات ودراسة الجدوى وتحليل النشاط الريادي.</p>
+<button onclick="location.href='projects.html'">إدارة المشروعات</button>
+</div>
+
+<div class="section">
+<h2>متابعة طلبات التأسيس</h2>
+<p>متابعة الإجراءات والمستندات المطلوبة لتأسيس الشركات.</p>
+<button onclick="location.href='requests.html'">عرض الطلبات</button>
+</div>
+</main>
+</body>
+</html>
