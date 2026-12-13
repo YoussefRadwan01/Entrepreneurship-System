@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دراسات الجدوى</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f1f5f9;color:#1e293b}
+header{background:#12345a;color:white;padding:22px}
+main{max-width:950px;margin:auto;padding:25px}
+.card{background:white;padding:22px;border-radius:12px;margin-bottom:20px}
+input,select,textarea{width:100%;padding:12px;margin:8px 0 15px;border:1px solid #cbd5e1;border-radius:8px}
+button{background:#1e40af;color:white;border:0;padding:12px 20px;border-radius:8px}
+.result{background:#e0f2fe;padding:15px;border-radius:8px;margin-top:15px}
+a{color:white;text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+<h2>دراسات الجدوى</h2>
+<a href="dashboard.html">العودة للوحة التحكم</a>
+</header>
+<main>
+<div class="card">
+<h2>إعداد دراسة جدوى مبدئية</h2>
+<form id="studyForm">
+<label>اسم المشروع</label>
+<input id="name" required>
+<label>التكلفة الاستثمارية المتوقعة (جنيه)</label>
+<input id="cost" type="number" min="0" required>
+<label>الإيرادات الشهرية المتوقعة (جنيه)</label>
+<input id="revenue" type="number" min="0" required>
+<label>المصروفات الشهرية المتوقعة (جنيه)</label>
+<input id="expenses" type="number" min="0" required>
+<label>وصف المشروع والسوق المستهدف</label>
+<textarea id="description" rows="4"></textarea>
+<button type="submit">تحليل مبدئي</button>
+</form>
+<div id="result"></div>
+</div>
+<div class="card">
+<h2>الدراسات المحفوظة</h2>
+<div id="studiesList">لا توجد دراسات محفوظة.</div>
+</div>
+</main>
+<script>
+const form=document.getElementById('studyForm');
+const result=document.getElementById('result');
+const list=document.getElementById('studiesList');
+let studies=JSON.parse(localStorage.getItem('studies')||'[]');
+function render(){
+list.innerHTML='';
+if(!studies.length){list.textContent='لا توجد دراسات محفوظة.';return;}
+studies.forEach(s=>{
+const div=document.createElement('div');
+div.className='result';
+const title=document.createElement('h3');
+title.textContent=s.name;
+const info=document.createElement('p');
+info.textContent='صافي الربح الشهري التقديري: '+s.profit.toLocaleString('ar-EG')+' جنيه';
+div.append(title,info);
+list.append(div);
+});
+}
+form.addEventListener('submit',e=>{
+e.preventDefault();
+const cost=Number(document.getElementById('cost').value);
+const revenue=Number(document.getElementById('revenue').value);
+const expenses=Number(document.getElementById('expenses').value);
+const profit=revenue-expenses;
+const study={
+name:document.getElementById('name').value.trim(),
+cost,revenue,expenses,profit,
+description:document.getElementById('description').value.trim()
+};
+studies.push(study);
+localStorage.setItem('studies',JSON.stringify(studies));
+result.innerHTML='<div class="result"><h3>نتيجة التحليل المبدئي</h3><p>صافي الربح الشهري: '+profit.toLocaleString('ar-EG')+' جنيه</p><p>التكلفة الاستثمارية: '+cost.toLocaleString('ar-EG')+' جنيه</p><p>هذه نتيجة تقديرية وليست دراسة جدوى معتمدة.</p></div>';
+form.reset();
+render();
+});
+render();
+</script>
+</body>
+</html>
