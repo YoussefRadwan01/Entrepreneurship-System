@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إدارة المشروعات</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f1f5f9;color:#1e293b}
+header{background:#12345a;color:white;padding:22px}
+main{max-width:950px;margin:auto;padding:25px}
+.card{background:white;padding:22px;border-radius:12px;margin-bottom:20px}
+input,select,textarea{width:100%;padding:12px;margin:8px 0 15px;border:1px solid #cbd5e1;border-radius:8px}
+button{background:#1e40af;color:white;border:0;padding:12px 20px;border-radius:8px;cursor:pointer}
+.project{border:1px solid #ddd;padding:15px;border-radius:9px;margin-top:12px}
+a{color:white;text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+<h2>إدارة المشروعات</h2>
+<a href="dashboard.html">العودة للوحة التحكم</a>
+</header>
+<main>
+<div class="card">
+<h2>إضافة مشروع جديد</h2>
+<form id="projectForm">
+<label>اسم المشروع</label>
+<input id="name" required placeholder="اسم المشروع">
+<label>نوع النشاط</label>
+<select id="type" required>
+<option value="">اختر النشاط</option>
+<option>تجاري</option>
+<option>صناعي</option>
+<option>خدمي</option>
+<option>تكنولوجي</option>
+<option>زراعي</option>
+</select>
+<label>رأس المال المتوقع بالجنيه</label>
+<input id="capital" type="number" min="0" required>
+<label>وصف المشروع</label>
+<textarea id="description" rows="4" placeholder="اكتب وصف المشروع"></textarea>
+<button type="submit">إضافة المشروع</button>
+</form>
+</div>
+<div class="card">
+<h2>المشروعات المسجلة</h2>
+<div id="projectList">لا توجد مشروعات مسجلة حتى الآن.</div>
+</div>
+</main>
+<script>
+const form=document.getElementById('projectForm');
+const list=document.getElementById('projectList');
+let projects=JSON.parse(localStorage.getItem('projects')||'[]');
+function render(){
+list.innerHTML='';
+if(!projects.length){list.textContent='لا توجد مشروعات مسجلة حتى الآن.';return;}
+projects.forEach((p,i)=>{
+const item=document.createElement('div');
+item.className='project';
+const title=document.createElement('h3');
+title.textContent=p.name;
+const details=document.createElement('p');
+details.textContent='النشاط: '+p.type+' | رأس المال: '+p.capital+' جنيه';
+const desc=document.createElement('p');
+desc.textContent=p.description;
+const del=document.createElement('button');
+del.textContent='حذف';
+del.onclick=()=>{projects.splice(i,1);save();};
+item.append(title,details,desc,del);
+list.appendChild(item);
+});
+}
+function save(){
+localStorage.setItem('projects',JSON.stringify(projects));
+render();
+}
+form.addEventListener('submit',e=>{
+e.preventDefault();
+projects.push({
+name:document.getElementById('name').value.trim(),
+type:document.getElementById('type').value,
+capital:document.getElementById('capital').value,
+description:document.getElementById('description').value.trim()
+});
+save();
+form.reset();
+});
+render();
+</script>
+</body>
+</html>
