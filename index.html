@@ -1,78 +1,73 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>نظام ريادة الأعمال</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منصة ريادة الأعمال</title>
 <style>
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f3f6fb;
-    color: #172554;
-}
-header {
-    background: #12345a;
-    color: white;
-    padding: 25px;
-    text-align: center;
-}
-nav {
-    background: #1e40af;
-    padding: 15px;
-    text-align: center;
-}
-nav a {
-    color: white;
-    text-decoration: none;
-    margin: 10px;
-}
-main {
-    padding: 30px 15px;
-    text-align: center;
-}
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
-    gap: 15px;
-    max-width: 900px;
-    margin: auto;
-}
-.card {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px #ddd;
-}
-button {
-    background: #1e40af;
-    color: white;
-    padding: 12px 22px;
-    border: 0;
-    border-radius: 8px;
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f3f6fb;color:#172554}
+header{background:#12345a;color:white;padding:25px;text-align:center}
+nav{background:#1e40af;padding:16px;display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none}
+.hero{text-align:center;padding:55px 15px;background:#e0eaf7}
+.hero h2{font-size:30px}
+.btn{display:inline-block;background:#1e40af;color:white;padding:12px 25px;border-radius:8px;text-decoration:none;margin:8px}
+main{max-width:1100px;margin:auto;padding:30px 15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:white;padding:25px;border-radius:12px;box-shadow:0 3px 12px #0001;text-align:center}
+.card h3{color:#1e40af}
+.card a{color:#1e40af;text-decoration:none;font-weight:bold}
+footer{text-align:center;background:#12345a;color:white;padding:20px;margin-top:30px}
 </style>
 </head>
 <body>
 <header>
 <h1>نظام المعلومات وتحليل النشاط الريادي</h1>
-<p>منصة متكاملة لدعم رواد الأعمال وتأسيس الشركات</p>
+<p>منصة دعم المشروعات وتأسيس الشركات</p>
 </header>
 <nav>
-<a href="#">الرئيسية</a>
-<a href="#projects">المشروعات</a>
-<a href="#studies">دراسات الجدوى</a>
-<a href="#services">الخدمات</a>
+<a href="index.html">الرئيسية</a>
+<a href="dashboard.html">لوحة التحكم</a>
+<a href="projects.html">المشروعات</a>
+<a href="feasibility.html">دراسات الجدوى</a>
+<a href="requests.html">طلبات التأسيس</a>
+<a href="documents.html">المستندات</a>
 </nav>
+<section class="hero">
+<h2>حوّل فكرتك إلى مشروع ناجح</h2>
+<p>حلل فكرتك، أعد دراسة جدوى مبدئية، وتابع خطوات تأسيس شركتك.</p>
+<a class="btn" href="register.html">ابدأ الآن</a>
+<a class="btn" href="login.html">تسجيل الدخول</a>
+</section>
 <main>
-<h2>مرحباً بك في منصة ريادة الأعمال</h2>
-<p>ابدأ مشروعك، حلل فكرتك، وتابع خطوات تأسيس شركتك.</p>
+<h2>خدمات المنصة</h2>
 <div class="cards">
-<div class="card"><h3>إدارة المشروعات</h3><p>تنظيم ومتابعة المشروعات.</p></div>
-<div class="card" id="studies"><h3>دراسات الجدوى</h3><p>تقييم الأفكار والفرص الاستثمارية.</p></div>
-<div class="card" id="services"><h3>تأسيس الشركات</h3><p>متابعة إجراءات تأسيس الشركات.</p></div>
-<div class="card" id="projects"><h3>تحليل السوق</h3><p>دعم اتخاذ القرارات الريادية.</p></div>
+<div class="card">
+<h3>إدارة المشروعات</h3>
+<p>إضافة المشروعات وتنظيم بياناتها ومتابعتها.</p>
+<a href="projects.html">دخول القسم</a>
+</div>
+<div class="card">
+<h3>دراسات الجدوى</h3>
+<p>حساب الأرباح التقديرية والتكاليف الاستثمارية.</p>
+<a href="feasibility.html">دخول القسم</a>
+</div>
+<div class="card">
+<h3>تأسيس الشركات</h3>
+<p>تسجيل ومتابعة طلبات تأسيس الشركات.</p>
+<a href="requests.html">دخول القسم</a>
+</div>
+<div class="card">
+<h3>إدارة المستندات</h3>
+<p>تسجيل بيانات مستندات المشروعات.</p>
+<a href="documents.html">دخول القسم</a>
+</div>
 </div>
 </main>
+<footer>
+<p>مشروع تخرج - نظام المعلومات وتحليل النشاط الريادي وتأسيس الشركات</p>
+</footer>
 </body>
 </html>
