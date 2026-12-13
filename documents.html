@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إدارة المستندات</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f1f5f9;color:#1e293b}
+header{background:#12345a;color:white;padding:22px}
+main{max-width:900px;margin:auto;padding:25px}
+.card{background:white;padding:22px;border-radius:12px;margin-bottom:20px}
+input,select{width:100%;padding:12px;margin:10px 0 18px;border:1px solid #cbd5e1;border-radius:8px}
+button{background:#1e40af;color:white;border:0;padding:12px 20px;border-radius:8px}
+.file{padding:15px;border:1px solid #ddd;border-radius:8px;margin-top:12px}
+a{color:white;text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+<h2>إدارة المستندات</h2>
+<a href="dashboard.html">العودة للوحة التحكم</a>
+</header>
+<main>
+<div class="card">
+<h2>إضافة مستند</h2>
+<form id="documentForm">
+<label>اسم المستند</label>
+<input id="name" required placeholder="مثال: دراسة الجدوى">
+<label>نوع المستند</label>
+<select id="type" required>
+<option value="">اختر النوع</option>
+<option>مستندات المشروع</option>
+<option>دراسة جدوى</option>
+<option>مستندات التأسيس</option>
+<option>مستندات أخرى</option>
+</select>
+<label>اختيار الملف</label>
+<input id="file" type="file" accept=".pdf,.doc,.docx,.jpg,.png" required>
+<button type="submit">حفظ بيانات المستند</button>
+</form>
+</div>
+<div class="card">
+<h2>المستندات المسجلة</h2>
+<div id="documentList">لا توجد مستندات مسجلة.</div>
+</div>
+</main>
+<script>
+let docs=JSON.parse(localStorage.getItem('documents')||'[]');
+const form=document.getElementById('documentForm');
+const list=document.getElementById('documentList');
+function render(){
+list.innerHTML='';
+if(!docs.length){list.textContent='لا توجد مستندات مسجلة.';return;}
+docs.forEach(d=>{
+const div=document.createElement('div');
+div.className='file';
+const title=document.createElement('strong');
+title.textContent=d.name;
+const info=document.createElement('p');
+info.textContent=d.type+' - '+d.fileName;
+div.append(title,info);
+list.append(div);
+});
+}
+form.addEventListener('submit',e=>{
+e.preventDefault();
+const file=document.getElementById('file').files[0];
+if(!file)return;
+docs.push({
+name:document.getElementById('name').value.trim(),
+type:document.getElementById('type').value,
+fileName:file.name
+});
+localStorage.setItem('documents',JSON.stringify(docs));
+form.reset();
+render();
+alert('تم حفظ بيانات المستند فقط. الملف نفسه لم يتم رفعه إلى خادم.');
+});
+render();
+</script>
+</body>
+</html>
